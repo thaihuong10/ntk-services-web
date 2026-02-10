@@ -1,65 +1,68 @@
 "use client";
 
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100 overflow-x-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="text-2xl font-bold text-gray-900">
-            Brand
+          {/* Logo - Left */}
+          <Link href="/" className="flex items-center gap-2 sm:gap-3">
+            <Image
+              src="/images/Logo-01.png"
+              alt="NTK SERVICES"
+              width={40}
+              height={40}
+              className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
+            />
+            <span className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">
+              NTK SERVICES
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          {/* Navigation - Center (Desktop Only) */}
+          <nav className="hidden lg:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
               href="#home"
-              className="text-gray-700 hover:text-primary transition-colors"
+              className="text-gray-700 hover:text-gray-900 transition-colors font-semibold text-sm uppercase tracking-wide"
             >
-              Home
-            </Link>
-            <Link
-              href="#about"
-              className="text-gray-700 hover:text-primary transition-colors"
-            >
-              About
+              Trang chủ
             </Link>
             <Link
               href="#services"
-              className="text-gray-700 hover:text-primary transition-colors"
+              className="text-gray-700 hover:text-gray-900 transition-colors font-semibold text-sm uppercase tracking-wide"
             >
-              Services
+              Dịch vụ
             </Link>
             <Link
-              href="#portfolio"
-              className="text-gray-700 hover:text-primary transition-colors"
+              href="#pricing"
+              className="text-gray-700 hover:text-gray-900 transition-colors font-semibold text-sm uppercase tracking-wide"
             >
-              Portfolio
+              Bảng giá
             </Link>
             <Link
               href="#contact"
-              className="text-gray-700 hover:text-primary transition-colors"
+              className="text-gray-700 hover:text-gray-900 transition-colors font-semibold text-sm uppercase tracking-wide"
             >
-              Contact
+              Liên hệ
             </Link>
           </nav>
 
-          {/* Download CV Button */}
+          {/* CTA Button - Right (Desktop Only) */}
           <div className="flex items-center gap-4">
-            <button className="hidden sm:flex items-center gap-2 bg-secondary hover:bg-secondary/90 text-gray-900 px-6 py-2.5 rounded-full font-medium transition-colors">
-              <Download size={18} />
-              Download CV
+            <button className="hidden lg:flex items-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-xl">
+              Đăng ký tư vấn
             </button>
             
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden p-2 text-gray-700 hover:text-primary transition-colors"
+              className="lg:hidden p-2 text-gray-700 hover:text-gray-900 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -68,48 +71,40 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation Drawer */}
         {isMenuOpen && (
-          <nav className="md:hidden pb-4 border-t border-gray-100 mt-2 pt-4">
+          <nav className="lg:hidden pb-4 border-t border-gray-100 mt-2 pt-4 animate-in slide-in-from-top-2">
             <div className="flex flex-col space-y-4">
               <Link
                 href="#home"
-                className="text-gray-700 hover:text-primary transition-colors"
+                className="text-gray-700 hover:text-gray-900 transition-colors font-semibold py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Home
-              </Link>
-              <Link
-                href="#about"
-                className="text-gray-700 hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
+                Trang chủ
               </Link>
               <Link
                 href="#services"
-                className="text-gray-700 hover:text-primary transition-colors"
+                className="text-gray-700 hover:text-gray-900 transition-colors font-semibold py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Services
+                Dịch vụ
               </Link>
               <Link
-                href="#portfolio"
-                className="text-gray-700 hover:text-primary transition-colors"
+                href="#pricing"
+                className="text-gray-700 hover:text-gray-900 transition-colors font-semibold py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Portfolio
+                Bảng giá
               </Link>
               <Link
                 href="#contact"
-                className="text-gray-700 hover:text-primary transition-colors"
+                className="text-gray-700 hover:text-gray-900 transition-colors font-semibold py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Contact
+                Liên hệ
               </Link>
-              <button className="flex items-center justify-center gap-2 bg-secondary hover:bg-secondary/90 text-gray-900 px-6 py-2.5 rounded-full font-medium transition-colors w-full">
-                <Download size={18} />
-                Download CV
+              <button className="flex items-center justify-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-3 rounded-full font-bold transition-all w-full shadow-lg mt-2">
+                Đăng ký tư vấn
               </button>
             </div>
           </nav>

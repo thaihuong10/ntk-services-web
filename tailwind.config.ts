@@ -9,8 +9,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#5D50EB", // Purple
-        secondary: "#FFCD1D", // Yellow
+        primary: "#2563EB", // Electric Blue from logo arrow
+        secondary: "#0F172A", // Deep Navy from logo letter 'K'
+        accent: "#3B82F6", // Lighter Cyan/Blue for gradients
       },
     },
   },

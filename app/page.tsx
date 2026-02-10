@@ -1,22 +1,16 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import About from "@/components/About";
-import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
-import Portfolio from "@/components/Portfolio";
+import HeroModern from "@/components/HeroModern";
+import ServicesGrid from "@/components/ServicesGrid";
+import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white overflow-x-hidden">
       <Header />
-      <Hero />
-      <Services />
-      <About />
-      <Process />
-      <Testimonials />
-      <Portfolio />
+      <HeroModern />
+      <ServicesGrid />
+      <FAQ />
       <Footer />
     </main>
   );
