@@ -4,9 +4,11 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import ContactForm from "@/components/ContactForm";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100 overflow-x-hidden">
@@ -15,13 +17,13 @@ export default function Header() {
           {/* Logo - Left */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3">
             <Image
-              src="/images/Logo-01.png"
+              src="/images/Avatar-01.png"
               alt="NTK SERVICES"
               width={40}
               height={40}
               className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
             />
-            <span className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">
+            <span className="text-lg sm:text-xl md:text-2xl font-bold text-blue-900 uppercase">
               NTK SERVICES
             </span>
           </Link>
@@ -56,7 +58,11 @@ export default function Header() {
 
           {/* CTA Button - Right (Desktop Only) */}
           <div className="flex items-center gap-4">
-            <button className="hidden lg:flex items-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-xl">
+            <button
+              type="button"
+              onClick={() => setShowContactForm(true)}
+              className="hidden lg:flex items-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-2.5 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-xl"
+            >
               Đăng ký tư vấn
             </button>
             
@@ -103,11 +109,19 @@ export default function Header() {
               >
                 Liên hệ
               </Link>
-              <button className="flex items-center justify-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-3 rounded-full font-bold transition-all w-full shadow-lg mt-2">
+              <button
+                type="button"
+                onClick={() => { setIsMenuOpen(false); setShowContactForm(true); }}
+                className="flex items-center justify-center bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white px-6 py-3 rounded-full font-bold transition-all w-full shadow-lg mt-2"
+              >
                 Đăng ký tư vấn
               </button>
             </div>
           </nav>
+        )}
+
+        {showContactForm && (
+          <ContactForm onClose={() => setShowContactForm(false)} />
         )}
       </div>
     </header>
